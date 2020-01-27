@@ -1,0 +1,8 @@
+- Secure Authentication
+  - Username/email and password with salt/hash (industry standard implementation)
+  - User roles (user, admin, etc.)
+- RESTful API (see [this site](https://restfulapi.net/) for details)
+  - Use appropriate HTTP status codes in responses
+  - CRUD entities (characters, items, spells, feats, etc.)
+  - Validate input before changing anything
+- Latency should be no more than 500ms on a good network connection (e.g. local server)
