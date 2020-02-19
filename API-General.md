@@ -25,15 +25,15 @@ All responses from the server that contain JSON (so basically all of them) must 
 
 ### Headers
 
-- An `Accept` header indicating which content type(s) the client will accept. The server will use this to choose which content type to respond with.
-- An `Authorization` header to authenticate requests.
-- A `Cache-Control` header ([Caching on MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching))
-- A `Content-Encoding` header indicating how the request was compressed, if at all.
-- A `Content-Length` header indicating the length of the request body, in bytes.
-- A `Content-Type` header of `application/x-www-form-urlencoded` or `multipart/form-data` on `PUT`, `POST`, and `PATCH` requests.
-- A `Digest` header containing a checksum of the request body.
-- An `If-None-Match` header on cacheable requests so the server can determine if the cache is still valid (using a received `ETag` value).
-- An `If-Unmodified-Since` header to ensure that a Resource has not been modified since a client started editing it.
+- An [`Accept`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Accept) header indicating which content type(s) the client will accept. The server will use this to choose which content type to respond with.
+- An [`Authorization`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Authorization) header to authenticate requests.
+- A [`Cache-Control`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cache-Control) header ([Caching on MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching))
+- A [`Content-Encoding`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Encoding) header indicating how the request was compressed, if at all.
+- A [`Content-Length`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Length) header indicating the length of the request body, in bytes.
+- A [`Content-Type`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Type) header of `application/x-www-form-urlencoded` or `multipart/form-data` on `PUT`, `POST`, and `PATCH` requests.
+- A [`Digest`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Digest) header containing a checksum of the request body.
+- An [`If-None-Match`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-None-Match) header on cacheable requests so the server can determine if the cache is still valid (using a received `ETag` value).
+- An [`If-Unmodified-Since`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Unmodified-Since) header to ensure that a Resource has not been modified since a client started editing it.
 
 
 ### Authorization
@@ -48,15 +48,15 @@ All requests requiring authorization must include authentication using HTTP Basi
 
 ### Headers
 
-- A `Cache-Control` header ([Caching on MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching))
-- A `Content-Encoding` header indicating how the response was compressed, if at all.
-- A `Content-Length` header indicating the length of the response body, in bytes.
-- A `Content-Type` header of `application/json` on all responses (until support for XML, etc. is added)
-- A `Digest` header containing a checksum of the response body.
-- An `ETag` header on cacheable responses for the client to store with the cache so the server can later determine if the cache is still valid.
-- A `Retry-After` header to tell a rate-limited client when they are allowed to try connecting again.
-- A `Server` header indicating that our Tavern server is the server being used (avoid version information to make attacks more difficult).
-- A `WWW-Authenticate` header indicating how to correctly authenticate with the server, used only with `401 Unauthorized` responses (see `not_authenticated` error).
+- A [`Cache-Control`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cache-Control) header ([Caching on MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching))
+- A [`Content-Encoding`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Encoding) header indicating how the response was compressed, if at all.
+- A [`Content-Length`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Length) header indicating the length of the response body, in bytes.
+- A [`Content-Type`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Type) header of `application/json` on all responses (until support for XML, etc. is added)
+- A [`Digest`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Digest) header containing a checksum of the response body.
+- An [`ETag`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/ETag) header on cacheable responses for the client to store with the cache so the server can later determine if the cache is still valid.
+- A [`Retry-After`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Retry-After) header to tell a rate-limited client when they are allowed to try connecting again.
+- A [`Server`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Server) header indicating that our Tavern server is the server being used (avoid version information to make attacks more difficult).
+- A [`WWW-Authenticate`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/WWW-Authenticate) header indicating how to correctly authenticate with the server, used only with `401 Unauthorized` responses (see `not_authenticated` [error](https://github.com/d20-tavern/server/wiki/API-Errors)).
 
 ### Resource Links
 
@@ -123,13 +123,13 @@ Every Resource returned from the server should have a `links` attribute, which i
   - `OPTIONS`: `GET`, (`POST`, `PUT`, `PATCH`, `DELETE`)?
     - (TODO) Should new Resources be created e.g. at `/users/:id/characters` or `/characters`? Should probably avoid the duplication of using both.
     - Possible idea: `/items` is all items the User can access, while `/users/:id/items` is all items the user created.
-  - Requests/responses per method should look the same as above, with the additional possibility of a `resource_not_found` error.
+  - Requests/responses per method should look the same as above, with the additional possibility of a `resource_not_found` [error](https://github.com/d20-tavern/server/wiki/API-Errors).
 
 ## Resources
   
 - `/:resources/:id`: An endpoint representing one specific Resource.
   - `OPTIONS`: `GET`, `PUT`, `PATCH`, `DELETE`
-  - `POST`: Is not allowed and should respond with a `method_not_allowed` error.
+  - `POST`: Is not allowed and should respond with a `method_not_allowed` [error](https://github.com/d20-tavern/server/wiki/API-Errors).
   - `GET`: Retrieves the full information about the Resource and returns it to the client.
     - Authorization: Admins, the User who created the Resource, possibly any User.
     - Request: No body.
@@ -172,4 +172,4 @@ Every Resource returned from the server should have a `links` attribute, which i
 - `/:resources/:id/:other/:id`: An endpoint for a Resource in a collection under a different Resource (e.g. a specific user's specific character)
   - `OPTIONS`: (`GET`, `PUT`, `PATCH`, `DELETE`)?
     - (TODO) Similar to `/:resources/:id/:other`, should these nested resources be found under the top resource, or in their own top-level collection? Maybe top-level is read-only/Admin edit only, and nested is for editing?
-  - Requests/responses per method should look the same as above, with the additional possibility of a `resource_not_found` error.
+  - Requests/responses per method should look the same as above, with the additional possibility of an extra `resource_not_found` [error](https://github.com/d20-tavern/server/wiki/API-Errors).
