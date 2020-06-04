@@ -266,6 +266,12 @@ A field being marked "required" only means it must be present in the request. It
         - May be entered as \_\_\_ BAB per \_\_\_ levels and calculated client-side before sending
     - "skills-per-level": Required, Integer
     - "skills-attr": Required, Attribute
+    - "prof-armor-class": Required, JSON Array of ArmorClass
+    - "prof-armor": Required, JSON Array of UUID for Armor
+    - "not-prof-armor": Required, JSON Array of UUID for Armor
+    - "prof-weapon-class": Required, JSON Array of WeaponClass
+    - "prof-weapon": Required, JSON Array of UUID for Weapon
+    - "not-prof-weapon": Required, JSON Array of UUID for Weapon
     
 - Deity
     - "name": Required, String
