@@ -384,7 +384,6 @@ A field being marked "required" only means it must be present in the request. It
 - Subclass
     - "name": Required, String
     - "description": Required, String
-    - "parent-class": Required, UUID
     - "caster-type": Optional, CasterType
     - "casting-attr": Required iff "caster-type", Attribute
     - "features": JSON array of feature UUIDs
