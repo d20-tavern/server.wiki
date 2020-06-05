@@ -230,7 +230,7 @@ A field being marked "required" only means it must be present in the request. It
     - "subclasses": Required, JSON Array of subclass UUIDs
         - repetitions represent multiple levels taken
     - "feats": Required, JSON Array of feat UUIDs
-    - "spells": Required, JSON Array of spell UUIDs
+    - "spells": Required, JSON Object mapping spell UUIDs to the number of casts remaining
     - "bags": Required, JSON Array of bag UUIDs
     - "equipment": Required, JSON Object mapping EquipmentSlot to Item UUID
         - Item must have the corresponding EquipmentSlot
